@@ -1,0 +1,149 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+:root{
+
+    /* Background Color */
+    --bg-primary-color: #121212;
+
+    /* Text Color */
+    --text-primary-color: #d8d6d6;
+
+    /* Spacing Variables */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 40px;
+    --space-3xl: 48px;
+    
+    /* Border Colors */
+    --border-primary-color: #6a6969;
+
+
+    /* Border Radius */
+    --border-radius-xs: 4px;
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;  
+    --border-radius-lg: 16px;
+    --border-radius-xl: 20px;
+    --border-radius-2xl: 24px;
+    
+    
+
+    /* Snake Game Colors */
+    --snake-color: rgb(14, 219, 216);
+    --food-color: #f00;
+}
+
+html{
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+     Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+main , section{
+    height: 100%;
+    width: 100%;
+}
+
+section {
+    padding: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap:var(--space-lg)
+}
+
+section .infos{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.info{
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border-primary-color);
+    border-radius: var(--border-radius-md);
+}
+
+.board {
+     border: 1px solid var(--border-primary-color);
+     flex-grow: 1; /*cover all space in parand container if there space is exist  */
+     display: grid;
+     grid-template-columns: repeat(auto-fill , minmax(30px, 1fr));
+     grid-template-rows: repeat(auto-fill , minmax(30px, 1fr));
+}
+
+.block{ 
+    border: 1px solid var(--border-primary-color);
+    border-radius: 50%;
+}
+
+.fill{
+    background-color: var(--snake-color);
+}
+
+.food{
+    background-color: var(--food-color);
+}
+
+.modal{
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    background-color: #87858552;
+    backdrop-filter: blur(4px);
+}
+.start-game {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% , -50%);
+    background-color: var(--bg-primary-color);
+    padding: var(--space-2xl);
+    border: 1px solid var(--border-primary-color);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}
+
+.game-over{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% , -50%);
+    padding: var(--space-2xl);
+    text-align: center;
+}
+
+.game-over{
+    display: none;
+}   
+
+.btn-start , .btn-restart{
+    margin-top: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--snake-color);
+    color: var(--bg-primary-color);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}   
+
+.btn-start:hover , .btn-restart:hover{
+    transform: scale(1.1);
+}
